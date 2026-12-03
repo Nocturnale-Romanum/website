@@ -41,7 +41,7 @@ Submitted by : {{ selected.proposal.submitter }}
     <a href="/edit_proposal/{{ chant.code }}/"><button type="button" class="btn btn-outline-primary me-2">Edit my proposal</button></a>
   {% endif %}
     <a href="{{ selected.gabc_url }}"><button type="button" class="btn btn-outline-primary me-2">Download GABC</button></a>
-    <a href="https://scrib.io/#q={{ selected.gabc_code }}" target="_blank"><button type="button" class="btn btn-outline-primary me-2">Open in scrib.io</button></a><br><br>
+    <a href="https://scribio.marteo.fr/#q={{ selected.gabc_code }}" target="_blank"><button type="button" class="btn btn-outline-primary me-2">Open in scrib.io</button></a><br><br>
 
   {% if chant.status == "REVIEWED" %}
     {% if request.user.is_staff %}
@@ -121,7 +121,7 @@ Submitted by : {{ selected.proposal.submitter }}
   <div class="col-md-4">
     <a href="/edit_proposal/{{ chant.code }}/"><button type="button" class="btn btn-outline-primary me-2">Edit my proposal</button></a>
     <a href="{{ userproposal.gabc_url }}"><button type="button" class="btn btn-outline-primary me-2">Download GABC</button></a>
-    <a href="https://scrib.io/#q={{ userproposal.gabc_code }}" target="_blank"><button type="button" class="btn btn-outline-primary me-2">Open in scrib.io</button></a><br><br>
+    <a href="https://scribio.marteo.fr/#q={{ userproposal.gabc_code }}" target="_blank"><button type="button" class="btn btn-outline-primary me-2">Open in scrib.io</button></a><br><br>
     {% if request.user.is_staff %}
     <a href="/select/{{ chant.code }}/{{ userproposal.proposal.submitter.username }}/"><button type="button" class="btn btn-outline-primary me-2">Select proposal</button></a><br><br>
     {% endif %}
@@ -208,7 +208,7 @@ Submitted by : {{ selected.proposal.submitter }}
     <a href="/edit_proposal/{{ chant.code }}/{{ data.proposal.submitter.username }}/"><button type="button" class="btn btn-outline-primary me-2">Clone this proposal into mine</button></a>
   {% endif %}
     <a href="{{ data.gabc_url }}"><button type="button" class="btn btn-outline-primary me-2">Download GABC</button></a>
-    <a href="https://scrib.io/#q={{ data.gabc_code }}" target="_blank"><button type="button" class="btn btn-outline-primary me-2">Open in scrib.io</button></a><br><br>
+    <a href="https://scribio.marteo.fr/#q={{ data.gabc_code }}" target="_blank"><button type="button" class="btn btn-outline-primary me-2">Open in scrib.io</button></a><br><br>
   {% if request.user.is_staff %}
     <a href="/select/{{ chant.code }}/{{ data.proposal.submitter.username }}/"><button type="button" class="btn btn-outline-primary me-2">Select proposal</button></a><br><br>
   {% endif %}
