@@ -169,7 +169,8 @@ class Proposal(TimeStampedModel):
     def makepng(self):
       self.updated_at = timezone.now()
       self.save(update_fields=["updated_at"])
-      os.system("./tex_build/build.py "+os.path.join(gabcFolder, self.filename())+" "+pngFolder+" "+self.chant.initial_style+" &")
+      variant = self.chant.initial_variant if self.chant.initial_style == "double" else ""
+      os.system("./tex_build/build.py "+os.path.join(gabcFolder, self.filename())+" "+pngFolder+" "+self.chant.initial_style+" "+variant+" &")
     def sourceurl(self):
       if (self.source and self.source.urlpattern):
         return self.source.urlpattern.format(self.sourcepage)
@@ -240,6 +241,8 @@ class Chant(TimeStampedModel):
     status = models.CharField(max_length=10, choices=[(x,x) for x in ["DEFINITIVE", "REVIEWED", "SELECTED", "POPULATED", "MISSING"]], null=False, blank=False, default="MISSING")
     # style of the score initial: none, normal (Zallman Caps), large (DescleeFlora), double (SolesmesCaps)
     initial_style = models.CharField(max_length=10, choices=[(x,x) for x in ["none", "normal", "large", "double"]], null=False, blank=False, default="normal")
+    # stylistic set of the SolesmesCaps font to load for a double initial: empty (default glyphs), or ss01 to ss04
+    initial_variant = models.CharField(max_length=10, choices=[(x,x) for x in ["", "ss01", "ss02", "ss03", "ss04"]], null=False, blank=True, default="")
     def __str__(self):
       return self.code
 
