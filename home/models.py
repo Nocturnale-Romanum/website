@@ -169,7 +169,7 @@ class Proposal(TimeStampedModel):
     def makepng(self):
       self.updated_at = timezone.now()
       self.save(update_fields=["updated_at"])
-      os.system("./tex_build/build.py "+os.path.join(gabcFolder, self.filename())+" "+pngFolder+" &")
+      os.system("./tex_build/build.py "+os.path.join(gabcFolder, self.filename())+" "+pngFolder+" "+self.chant.initial_style+" &")
     def sourceurl(self):
       if (self.source and self.source.urlpattern):
         return self.source.urlpattern.format(self.sourcepage)
@@ -238,6 +238,8 @@ class Chant(TimeStampedModel):
     # to a related_chants_class which points back to all the "duplication family"
     related_chants_class = models.ForeignKey("RelatedChantsClass", null=True, on_delete=models.SET_NULL, related_name="chants")
     status = models.CharField(max_length=10, choices=[(x,x) for x in ["DEFINITIVE", "REVIEWED", "SELECTED", "POPULATED", "MISSING"]], null=False, blank=False, default="MISSING")
+    # style of the score initial: none, normal (Zallman Caps), large (DescleeFlora), double (SolesmesCaps)
+    initial_style = models.CharField(max_length=10, choices=[(x,x) for x in ["none", "normal", "large", "double"]], null=False, blank=False, default="normal")
     def __str__(self):
       return self.code
 
